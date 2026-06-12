@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beziehungsführerschein — Versteht ihr euch wirklich?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/preview.js"></script>
+<style>
+:root {
+  --navy: #0F172A;
+  --navy-800: #1E293B;
+  --navy-700: #334155;
+  --teal: #14B8A6;
+  --teal-dark: #0D9488;
+  --rose: #F43F5E;
+  --white: #FFFFFF;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r: 16px;
+  --r-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-md: 0 8px 40px rgba(0,0,0,0.11);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--white); color: var(--navy); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(15,23,42,0.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.nav-logo { font: 700 17px/1 var(--font); color: var(--white); letter-spacing: -0.3px; }
+.nav-logo em { font-style: normal; color: var(--teal); }
+.nav-btn {
+  background: var(--teal); color: var(--white); border: none;
+  padding: 9px 20px; border-radius: 8px; font: 600 14px/1 var(--font);
+  cursor: pointer; transition: background .2s;
+}
+.nav-btn:hover { background: var(--teal-dark); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 100px 24px 80px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 40%, rgba(20,184,166,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 75% 65%, rgba(244,63,94,0.07) 0%, transparent 55%);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(20,184,166,0.1); border: 1px solid rgba(20,184,166,0.25);
+  color: var(--teal); padding: 7px 16px; border-radius: 100px;
+  font: 600 12px/1 var(--font); letter-spacing: 0.5px; margin-bottom: 32px; position: relative;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 74px); font-weight: 800; color: var(--white);
+  line-height: 1.07; letter-spacing: -2.5px; margin-bottom: 24px;
+  position: relative; max-width: 860px;
+}
+.hero h1 .hl {
+  background: linear-gradient(135deg, var(--teal) 0%, #67E8F9 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: clamp(16px, 2vw, 19px); color: rgba(255,255,255,0.58); line-height: 1.65;
+  max-width: 540px; margin-bottom: 44px; position: relative;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--teal); color: var(--white); padding: 18px 38px;
+  border-radius: 12px; font: 600 17px/1 var(--font); border: none; cursor: pointer;
+  box-shadow: 0 0 50px rgba(20,184,166,0.35); transition: all .2s; position: relative;
+}
+.hero-cta:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 0 70px rgba(20,184,166,0.45); }
+.hero-meta {
+  display: flex; align-items: center; gap: 20px; margin-top: 28px;
+  flex-wrap: wrap; justify-content: center; position: relative;
+}
+.hm { display: flex; align-items: center; gap: 7px; font: 500 13px/1 var(--font); color: rgba(255,255,255,0.42); }
+.hm-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.12); }
+.hm svg { color: var(--teal); }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--navy-800);
+  border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 24px;
+}
+.trust-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.ti { text-align: center; }
+.ti-n { font: 800 22px/1 var(--font); color: var(--white); letter-spacing: -0.5px; }
+.ti-l { font: 500 11px/1 var(--font); color: rgba(255,255,255,0.32); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── SECTIONS ── */
+.sec { padding: 88px 24px; }
+.sec-inner { max-width: 1040px; margin: 0 auto; }
+.sec-label { font: 600 12px/1 var(--font); text-transform: uppercase; letter-spacing: 1.8px; color: var(--teal); margin-bottom: 14px; text-align: center; }
+.sec-h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 800; letter-spacing: -1.2px; text-align: center; margin-bottom: 14px; line-height: 1.12; }
+.sec-sub { font: 400 17px/1.65 var(--font); color: var(--gray-600); text-align: center; max-width: 520px; margin: 0 auto 56px; }
+.sec-navy { background: var(--navy); }
+.sec-navy .sec-h2 { color: var(--white); }
+.sec-navy .sec-sub { color: rgba(255,255,255,0.5); }
+.sec-gray { background: var(--gray-50); }
+
+/* ── STEPS ── */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(278px, 1fr)); gap: 24px; }
+.card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--r); padding: 36px 30px;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card-num {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--navy); color: var(--teal);
+  display: flex; align-items: center; justify-content: center; font: 800 20px/1 var(--font); margin-bottom: 20px;
+}
+.card-h { font: 700 18px/1.3 var(--font); margin-bottom: 10px; letter-spacing: -0.3px; }
+.card-p { font: 400 15px/1.65 var(--font); color: var(--gray-600); }
+
+/* ── DIMENSIONS ── */
+.dark-card {
+  background: var(--navy-800); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r);
+  padding: 34px 28px; transition: border-color .2s;
+}
+.dark-card:hover { border-color: rgba(20,184,166,0.3); }
+.dim-tag { font: 600 11px/1 var(--font); text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal); margin-bottom: 8px; }
+.dim-icon { font-size: 28px; margin-bottom: 16px; }
+.dark-card .card-h { color: var(--white); }
+.dark-card .card-p { color: rgba(255,255,255,0.45); }
+
+/* ── MODULES ── */
+.modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 40px; }
+.mod {
+  background: var(--navy-800); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 22px 18px;
+  transition: all .18s; cursor: default;
+}
+.mod:hover { border-color: rgba(20,184,166,0.3); transform: translateY(-2px); }
+.mod-icon { font-size: 24px; margin-bottom: 10px; }
+.mod-h { font: 700 14px/1 var(--font); color: var(--white); margin-bottom: 5px; }
+.mod-p { font: 400 12px/1.5 var(--font); color: rgba(255,255,255,0.38); }
+
+/* ── CTA BOTTOM ── */
+.cta-bottom {
+  background: linear-gradient(150deg, var(--navy) 0%, #071828 100%);
+  padding: 96px 24px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-bottom::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(20,184,166,0.1) 0%, transparent 70%);
+}
+.cta-h { font-size: clamp(28px, 4vw, 50px); font-weight: 800; color: var(--white); letter-spacing: -1.2px; margin-bottom: 14px; position: relative; }
+.cta-s { font: 400 17px/1 var(--font); color: rgba(255,255,255,0.45); margin-bottom: 40px; position: relative; }
+
+footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); padding: 28px 24px; text-align: center; }
+footer p { font: 400 13px/1 var(--font); color: rgba(255,255,255,0.22); }
+
+/* ══════════════════════════════════════════
+   OVERLAY  (Fragebogen + Ergebnisse)
+══════════════════════════════════════════ */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--gray-50); display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none; transition: opacity .35s ease; overflow-y: auto;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+/* header */
+.o-hdr {
+  background: var(--white); border-bottom: 1px solid var(--gray-200);
+  padding: 0 24px; height: 62px; display: flex; align-items: center;
+  justify-content: space-between; position: sticky; top: 0; z-index: 10; flex-shrink: 0;
+}
+.o-logo { font: 700 16px/1 var(--font); color: var(--navy); }
+.o-logo em { font-style: normal; color: var(--teal); }
+.o-info { font: 500 13px/1 var(--font); color: var(--gray-400); }
+.o-close {
+  width: 34px; height: 34px; border-radius: 8px; background: var(--gray-100); border: none;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--gray-600); transition: background .15s;
+}
+.o-close:hover { background: var(--gray-200); }
+
+/* progress */
+.o-prog { height: 3px; background: var(--gray-200); flex-shrink: 0; }
+.o-prog-fill { height: 100%; background: var(--teal); transition: width .4s ease; }
+
+/* ── INTRO SCREEN ── */
+.intro {
+  flex: 1; display: none; flex-direction: column; align-items: center;
+  justify-content: center; padding: 52px 24px; text-align: center;
+}
+.intro.show { display: flex; }
+.p-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(20,184,166,0.08); border: 1px solid rgba(20,184,166,0.2);
+  color: var(--teal); padding: 8px 18px; border-radius: 100px; font: 600 13px/1 var(--font); margin-bottom: 28px;
+}
+.p-badge.b { background: rgba(244,63,94,0.08); border-color: rgba(244,63,94,0.2); color: var(--rose); }
+.intro-h { font: 800 clamp(24px,4vw,36px)/1.2 var(--font); letter-spacing: -0.8px; margin-bottom: 12px; }
+.intro-p { font: 400 16px/1.6 var(--font); color: var(--gray-600); max-width: 420px; margin-bottom: 36px; }
+.name-row { display: flex; gap: 12px; max-width: 400px; width: 100%; }
+.name-in {
+  flex: 1; padding: 14px 18px; border: 2px solid var(--gray-200); border-radius: 12px;
+  font: 500 16px/1 var(--font); color: var(--navy); background: var(--white); outline: none; transition: border-color .2s;
+}
+.name-in::placeholder { color: var(--gray-300); }
+.name-in:focus { border-color: var(--teal); }
+.btn-go {
+  padding: 14px 28px; border-radius: 12px; font: 600 15px/1 var(--font);
+  border: none; background: var(--teal); color: var(--white); cursor: pointer;
+  transition: all .15s; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.btn-go:hover { background: var(--teal-dark); }
+
+/* ── QUIZ BODY ── */
+.o-body { flex: 1; display: none; flex-direction: column; align-items: center; padding: 44px 24px 80px; }
+.o-body.show { display: flex; }
+.q-wrap { width: 100%; max-width: 620px; }
+.q-lbl { font: 600 12px/1 var(--font); text-transform: uppercase; letter-spacing: 1.8px; color: var(--teal); margin-bottom: 14px; }
+.q-txt { font: 700 clamp(20px,3vw,26px)/1.3 var(--font); color: var(--navy); letter-spacing: -0.5px; margin-bottom: 30px; }
+.opts { display: flex; flex-direction: column; gap: 11px; }
+.opt {
+  background: var(--white); border: 2px solid var(--gray-200); border-radius: 13px;
+  padding: 17px 20px; cursor: pointer; display: flex; align-items: center; gap: 14px; transition: all .16s;
+}
+.opt:hover { border-color: var(--teal); background: rgba(20,184,166,0.025); }
+.opt.sel { border-color: var(--teal); background: rgba(20,184,166,0.05); }
+.o-radio {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--gray-200);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .16s;
+}
+.opt.sel .o-radio { border-color: var(--teal); background: var(--teal); }
+.opt.sel .o-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: white; }
+.opt-txt { font: 500 15px/1.4 var(--font); color: var(--navy); }
+
+/* ── QUIZ FOOTER ── */
+.o-ftr {
+  position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--gray-200);
+  padding: 14px 24px; display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+}
+.o-ftr.hide { display: none; }
+.btn-back {
+  padding: 11px 22px; border-radius: 10px; font: 600 14px/1 var(--font);
+  border: 2px solid var(--gray-200); background: transparent; color: var(--gray-600);
+  cursor: pointer; transition: all .14s;
+}
+.btn-back:hover { border-color: var(--gray-300); color: var(--navy); }
+.btn-next {
+  padding: 11px 26px; border-radius: 10px; font: 600 14px/1 var(--font); border: none;
+  background: var(--teal); color: var(--white); cursor: pointer; transition: all .14s;
+  opacity: .3; pointer-events: none; display: flex; align-items: center; gap: 7px; margin-left: auto;
+}
+.btn-next.on { opacity: 1; pointer-events: all; }
+.btn-next.on:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+/* ── LOADING ── */
+.loading {
+  flex: 1; display: none; flex-direction: column;
+  align-items: center; justify-content: center; padding: 52px 24px; text-align: center;
+}
+.loading.show { display: flex; }
+.spinner-wrap { position: relative; width: 88px; height: 88px; margin-bottom: 32px; }
+.sp {
+  position: absolute; border-radius: 50%; border: 3px solid transparent;
+}
+.sp1 { inset: 0; border-top-color: var(--teal); animation: spin .9s linear infinite; }
+.sp2 { inset: 14px; border-top-color: rgba(244,63,94,.55); animation: spin .7s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ld-h { font: 700 20px/1.3 var(--font); color: var(--navy); margin-bottom: 8px; }
+.ld-p { font: 400 14px/1 var(--font); color: var(--gray-400); }
+.ld-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.ld-step {
+  display: flex; align-items: center; gap: 10px;
+  font: 500 14px/1 var(--font); color: var(--gray-400); opacity: 0; transition: opacity .4s;
+}
+.ld-step.on { opacity: 1; color: var(--navy); }
+.ld-step svg { color: var(--teal); flex-shrink: 0; }
+
+/* ── RESULTS ── */
+.results { display: none; width: 100%; }
+.results.show { display: block; }
+
+.r-hero { background: var(--navy); padding: 52px 24px 44px; text-align: center; }
+.r-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(20,184,166,0.1); border: 1px solid rgba(20,184,166,0.25);
+  color: var(--teal); padding: 6px 14px; border-radius: 100px;
+  font: 600 11px/1 var(--font); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 20px;
+}
+.r-title { font: 800 clamp(24px,4vw,44px)/1.15 var(--font); color: var(--white); letter-spacing: -1px; margin-bottom: 12px; }
+.r-names { font: 500 18px/1 var(--font); color: rgba(255,255,255,0.5); }
+.r-names strong { color: var(--teal); font-weight: 700; }
+.r-names .amp { color: rgba(255,255,255,0.25); margin: 0 10px; }
+.r-body { max-width: 760px; margin: 0 auto; padding: 44px 24px 52px; }
+
+/* compat score */
+.compat-card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 20px;
+  padding: 36px 28px; box-shadow: var(--shadow); margin-bottom: 22px; text-align: center;
+}
+.compat-lbl { font: 600 12px/1 var(--font); text-transform: uppercase; letter-spacing: 1.8px; color: var(--teal); margin-bottom: 14px; }
+.compat-score { font: 800 76px/1 var(--font); color: var(--navy); letter-spacing: -4px; }
+.compat-score sup { font-size: 32px; color: var(--gray-400); letter-spacing: -1px; vertical-align: super; }
+.compat-desc { font: 700 18px/1 var(--font); color: var(--navy); margin: 12px 0 8px; }
+.compat-text { font: 400 15px/1.65 var(--font); color: var(--gray-600); max-width: 400px; margin: 0 auto; }
+.compat-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; text-align: left; }
+.cbar { display: flex; align-items: center; gap: 14px; }
+.cbar-lbl { font: 600 13px/1 var(--font); color: var(--navy); min-width: 150px; }
+.cbar-track { flex: 1; height: 7px; background: var(--gray-100); border-radius: 100px; overflow: hidden; }
+.cbar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--teal), #67E8F9); width: 0; transition: width 1.1s ease .4s; }
+.cbar-pct { font: 700 13px/1 var(--font); color: var(--teal); min-width: 36px; text-align: right; }
+
+/* profiles mini */
+.profiles-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.pm {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px;
+  padding: 22px 20px; box-shadow: var(--shadow);
+}
+.pm-badge {
+  display: inline-block; padding: 4px 10px; border-radius: 6px;
+  font: 700 11px/1 var(--font); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+}
+.badge-a { background: rgba(20,184,166,0.1); color: var(--teal); }
+.badge-b { background: rgba(244,63,94,0.1); color: var(--rose); }
+.pm-name { font: 700 17px/1 var(--font); color: var(--navy); margin-bottom: 3px; }
+.pm-type { font: 500 13px/1 var(--font); color: var(--gray-400); margin-bottom: 12px; }
+.pm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-tag { padding: 4px 10px; border-radius: 6px; font: 600 12px/1 var(--font); background: var(--gray-100); color: var(--gray-600); }
+
+/* insight cards */
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.ic {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px;
+  padding: 22px 20px; box-shadow: var(--shadow);
+}
+.ic.green { border-top: 3px solid var(--teal); }
+.ic.amber { border-top: 3px solid #F59E0B; }
+.ic.red { border-top: 3px solid var(--rose); }
+.ic-icon { font-size: 22px; margin-bottom: 10px; }
+.ic-h { font: 700 14px/1 var(--font); color: var(--navy); margin-bottom: 7px; }
+.ic-p { font: 400 13px/1.6 var(--font); color: var(--gray-600); }
+
+/* full insight section */
+.insight-full {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px;
+  padding: 26px 22px; box-shadow: var(--shadow); margin-bottom: 22px;
+}
+.if-h { font: 700 16px/1 var(--font); color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.if-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(20,184,166,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 7px 14px; border-radius: 8px; font: 600 13px/1 var(--font); }
+.tag-g { background: #F0FDF4; color: #15803D; }
+.tag-o { background: #FFF7ED; color: #C2410C; }
+.tag-b { background: #EFF6FF; color: #1D4ED8; }
+.tag-p { background: #F5F3FF; color: #7C3AED; }
+
+/* coach next section */
+.coach-section { background: var(--navy); padding: 60px 24px; }
+.coach-inner { max-width: 760px; margin: 0 auto; }
+.c-title { font: 800 clamp(22px,3vw,32px)/1.2 var(--font); color: var(--white); letter-spacing: -0.8px; text-align: center; margin-bottom: 8px; }
+.c-sub { font: 400 15px/1.6 var(--font); color: rgba(255,255,255,0.45); text-align: center; margin-bottom: 36px; max-width: 460px; margin-left: auto; margin-right: auto; }
+.c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 13px; }
+.cc {
+  background: var(--navy-800); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px;
+  padding: 22px 18px; cursor: pointer; transition: all .18s; position: relative;
+}
+.cc:hover { border-color: rgba(20,184,166,0.3); transform: translateY(-2px); }
+.cc.pro::after {
+  content: 'Pro'; position: absolute; top: 10px; right: 10px;
+  font: 700 10px/1 var(--font); text-transform: uppercase; letter-spacing: 0.5px;
+  background: rgba(20,184,166,0.12); color: var(--teal); padding: 3px 7px; border-radius: 4px;
+}
+.cc-icon { font-size: 24px; margin-bottom: 11px; }
+.cc-h { font: 700 14px/1 var(--font); color: var(--white); margin-bottom: 5px; }
+.cc-p { font: 400 12px/1.55 var(--font); color: rgba(255,255,255,0.38); }
+
+.restart-btn {
+  display: block; margin: 32px auto 0; padding: 12px 28px; border-radius: 10px;
+  font: 600 14px/1 var(--font); border: 2px solid rgba(255,255,255,0.12);
+  background: transparent; color: rgba(255,255,255,0.45); cursor: pointer; transition: all .15s; font-family: var(--font);
+}
+.restart-btn:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero { padding: 90px 20px 60px; }
+  .sec { padding: 64px 20px; }
+  .trust-inner { gap: 20px; }
+  .profiles-row { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: 1fr; }
+  nav { padding: 0 18px; }
+}
+
+.fade-q { animation: fadeq .28s ease; }
+@keyframes fadeq { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">Beziehungs<em>führerschein</em></div>
+  <button class="nav-btn" onclick="openQuiz()">Jetzt starten</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span> KI-gestützte Partnerschaftsanalyse · Beta</div>
+  <h1>Versteht ihr euch<br><span class="hl">wirklich?</span></h1>
+  <p class="hero-sub">Entdeckt gemeinsam, warum ihr immer wieder dieselben Konflikte habt – und was ihr als Paar wirklich erreichen könnt.</p>
+  <button class="hero-cta" onclick="openQuiz()">
+    Beziehungsführerschein starten
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+  </button>
+  <div class="hero-meta">
+    <div class="hm">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+      Beide Partner machen den Test
+    </div>
+    <div class="hm-sep"></div>
+    <div class="hm">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+      8 Minuten
+    </div>
+    <div class="hm-sep"></div>
+    <div class="hm">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+      KI-Gemeinsamer Bericht
+    </div>
+    <div class="hm-sep"></div>
+    <div class="hm">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      Kostenlos
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="ti"><div class="ti-n">3 Ebenen</div><div class="ti-l">Tiefenanalyse</div></div>
+    <div class="ti"><div class="ti-n">12 Fragen</div><div class="ti-l">Pro Partner</div></div>
+    <div class="ti"><div class="ti-n">1 Bericht</div><div class="ti-l">Gemeinsam</div></div>
+    <div class="ti"><div class="ti-n">6 Module</div><div class="ti-l">KI-Coaching</div></div>
+  </div>
+</div>
+
+<!-- ═══ WIE ES FUNKTIONIERT ═══ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sec-label">Wie es funktioniert</div>
+    <h2 class="sec-h2">Drei Schritte zu eurem gemeinsamen Profil</h2>
+    <p class="sec-sub">Kein Psychologie-Lehrbuch. Keine Fachbegriffe. Nur ehrliche Fragen – und ein Ergebnis, das eure Beziehung wirklich beschreibt.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-h">Partner A beantwortet 12 Fragen</div>
+        <p class="card-p">Jede Frage deckt einen Teil eurer Beziehungsdynamik auf: Kommunikation, Konflikte, Werte, Zukunftspläne. Keine richtigen Antworten – nur ehrliche.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-h">Partner B beantwortet dieselben Fragen</div>
+        <p class="card-p">Unabhängig voneinander – so entstehen zwei ehrliche Profile, die die KI dann miteinander vergleicht.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-h">KI erstellt euren gemeinsamen Bericht</div>
+        <p class="card-p">Wo harmoniert ihr? Wo entstehen Konflikte? Was könnt ihr gemeinsam erreichen? Der Bericht erklärt eure Beziehung auf drei Ebenen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WAS WIR ANALYSIEREN ═══ -->
+<section class="sec sec-navy">
+  <div class="sec-inner">
+    <div class="sec-label">Die drei Analyseebenen</div>
+    <h2 class="sec-h2">Mehr als ein Persönlichkeitstest</h2>
+    <p class="sec-sub">Während andere Tools euch auf einen Typ reduzieren, analysiert der Beziehungsführerschein drei Dimensionen – pro Person und als Paar zusammen.</p>
+    <div class="grid3">
+      <div class="dark-card">
+        <div class="dim-icon">🎯</div>
+        <div class="dim-tag">Ebene 1</div>
+        <div class="card-h">Motivation &amp; Antrieb</div>
+        <p class="card-p">Warum handelt ihr so, wie ihr handelt? Eure inneren Antriebe – und wie sie im Alltag aufeinandertreffen.</p>
+      </div>
+      <div class="dark-card">
+        <div class="dim-icon">🧠</div>
+        <div class="dim-tag">Ebene 2</div>
+        <div class="card-h">Denkstil &amp; Entscheidungen</div>
+        <p class="card-p">Wie denkt und entscheidet ihr? Warum trefft ihr Entscheidungen oft so unterschiedlich – und wie könnt ihr das nutzen?</p>
+      </div>
+      <div class="dark-card">
+        <div class="dim-icon">🌊</div>
+        <div class="dim-tag">Ebene 3</div>
+        <div class="card-h">Werte &amp; Lebensziele</div>
+        <p class="card-p">Wofür steht jeder von euch? Und wie kompatibel sind eure Weltbilder bei Geld, Familie, Freiheit und Zukunft?</p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="mod"><div class="mod-icon">💬</div><div class="mod-h">Kommunikationsanalyse</div><div class="mod-p">Wie ihr miteinander sprecht</div></div>
+      <div class="mod"><div class="mod-icon">⚡</div><div class="mod-h">Konflikt-Navigator</div><div class="mod-p">Typische Streitmuster erkennen</div></div>
+      <div class="mod"><div class="mod-icon">💰</div><div class="mod-h">Geld &amp; Finanzen</div><div class="mod-p">Finanzstile im Vergleich</div></div>
+      <div class="mod"><div class="mod-icon">🏠</div><div class="mod-h">Familien-Kompass</div><div class="mod-p">Kinder, Alltag, Rollen</div></div>
+      <div class="mod"><div class="mod-icon">🚀</div><div class="mod-h">Potenzialanalyse</div><div class="mod-p">Was ihr gemeinsam erreichen könnt</div></div>
+      <div class="mod"><div class="mod-icon">❤️</div><div class="mod-h">Liebessprachen</div><div class="mod-p">Wie ihr Liebe gebt und empfangt</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<div class="cta-bottom">
+  <h2 class="cta-h">Bereit, eure Beziehung<br>wirklich zu verstehen?</h2>
+  <p class="cta-s">8 Minuten. Zwei Profile. Ein Bericht, der bleibt.</p>
+  <button class="hero-cta" onclick="openQuiz()">
+    Jetzt kostenlos starten
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+  </button>
+</div>
+
+<footer><p>© 2026 Beziehungsführerschein · René Michi Projekt · MVP v0.1 · KI-gestützte Partnerschaftsanalyse</p></footer>
+
+<!-- ════════════════════════════════════════
+     OVERLAY: Fragebogen + Ergebnisse
+════════════════════════════════════════ -->
+<div class="overlay" id="overlay">
+
+  <!-- Header -->
+  <div class="o-hdr">
+    <div class="o-logo">Beziehungs<em>führerschein</em></div>
+    <div class="o-info" id="oInfo"></div>
+    <button class="o-close" onclick="closeQuiz()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+  <div class="o-prog"><div class="o-prog-fill" id="oProg" style="width:0%"></div></div>
+
+  <!-- Intro A -->
+  <div class="intro show" id="introA">
+    <div class="p-badge">Partner A</div>
+    <h2 class="intro-h">Wer startet?</h2>
+    <p class="intro-p">Gebt euren Namen ein – damit der Bericht später persönlich wird. Ihr könnt auch Spitznamen verwenden.</p>
+    <div class="name-row">
+      <input class="name-in" id="nameA" type="text" placeholder="Vorname Partner A" maxlength="30" onkeydown="if(event.key==='Enter')startA()" style="">
+      <button class="btn-go" onclick="startA()">
+        Starten
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Intro B -->
+  <div class="intro" id="introB">
+    <div class="p-badge b">Partner B</div>
+    <h2 class="intro-h" id="introBTitle">Jetzt du.</h2>
+    <p class="intro-p" id="introBSub">Partner A hat seinen Teil abgeschlossen. Jetzt beantwortet Partner B dieselben Fragen – unabhängig und ehrlich.</p>
+    <div class="name-row">
+      <input class="name-in" id="nameB" type="text" placeholder="Vorname Partner B" maxlength="30" onkeydown="if(event.key==='Enter')startB()" style="">
+      <button class="btn-go" style="background:var(--rose)" onclick="startB()">
+        Starten
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quiz Body -->
+  <div class="o-body" id="oBody">
+    <div class="q-wrap" id="qWrap">
+      <div class="q-lbl" id="qLbl"></div>
+      <div class="q-txt" id="qTxt"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner-wrap"><div class="sp sp1"></div><div class="sp sp2"></div></div>
+    <div class="ld-h">KI analysiert eure Profile…</div>
+    <div class="ld-p">Motivation · Denkstil · Wertewelt</div>
+    <div class="ld-steps" id="ldSteps">
+      <div class="ld-step" id="ls1">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+        Einzelprofile werden erstellt
+      </div>
+      <div class="ld-step" id="ls2">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+        Kompatibilität wird berechnet
+      </div>
+      <div class="ld-step" id="ls3">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+        Gemeinsamer Bericht wird erstellt
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results" id="results"></div>
+
+  <!-- Footer -->
+  <div class="o-ftr" id="oFtr">
+    <button class="btn-back" id="btnBack" onclick="prev()" style="visibility:hidden">← Zurück</button>
+    <button class="btn-next" id="btnNext" onclick="next()">
+      Weiter
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+  </div>
+
+</div><!-- /overlay -->
+
+<script>
+/* ─────────────────────────────────────────
+   DATA
+───────────────────────────────────────── */
+const Q = [
+  {
+    t: 'Wenn Streit entsteht, wie reagierst du zuerst?',
+    o: [
+      {t:'Ich spreche es sofort direkt an', a:'Visionär'},
+      {t:'Ich brauche erst Zeit und Abstand', a:'Entdecker'},
+      {t:'Ich will das Problem gemeinsam schnell lösen', a:'Verbinder'},
+      {t:'Ich versuche zu vermitteln und die Lage zu beruhigen', a:'Anker'},
+    ]
+  },
+  {
+    t: 'Was ist dir in einer Beziehung am wichtigsten?',
+    o: [
+      {t:'Verlässlichkeit und emotionale Sicherheit', a:'Anker'},
+      {t:'Gegenseitiger Respekt für Freiheit und eigenen Raum', a:'Entdecker'},
+      {t:'Tiefe Verbindung und intensive Nähe', a:'Verbinder'},
+      {t:'Gemeinsames Wachstum und Weiterentwicklung', a:'Visionär'},
+    ]
+  },
+  {
+    t: 'Wie gehst du mit Geld als Paar um?',
+    o: [
+      {t:'Sicherheit zuerst — ich plane und spare voraus', a:'Anker'},
+      {t:'Ich investiere gerne in gemeinsame Erlebnisse', a:'Verbinder'},
+      {t:'Ich halte finanzielle Unabhängigkeit aufrecht', a:'Entdecker'},
+      {t:'Ich nehme kalkulierte Risiken für mehr Wachstum', a:'Visionär'},
+    ]
+  },
+  {
+    t: 'Was brauchst du nach einem wirklich schwierigen Tag?',
+    o: [
+      {t:'Ruhe und Zeit für mich allein', a:'Entdecker'},
+      {t:'Nähe, Gespräch und echte Verbindung', a:'Verbinder'},
+      {t:'Ablenkung, Aktivität oder gemeinsames Unternehmen', a:'Visionär'},
+      {t:'Dass jemand einfach da ist — ohne viel zu reden', a:'Anker'},
+    ]
+  },
+  {
+    t: 'Wie wichtig ist dir Planung und Struktur im Alltag?',
+    o: [
+      {t:'Sehr wichtig — ich brauche Routinen und Verlässlichkeit', a:'Anker'},
+      {t:'Wichtig, aber mit Raum für Spontanität', a:'Verbinder'},
+      {t:'Ich lebe lieber im Moment und plane selten', a:'Entdecker'},
+      {t:'Ich plane strategisch, bleibe aber flexibel', a:'Visionär'},
+    ]
+  },
+  {
+    t: 'Wie siehst du euren gemeinsamen Alltag in 5 Jahren?',
+    o: [
+      {t:'Stabil und strukturiert — mit klaren Rollen und Routinen', a:'Anker'},
+      {t:'Dynamisch und offen — voller Abwechslung', a:'Entdecker'},
+      {t:'Eng verbunden — viel gemeinsame Zeit und Nähe', a:'Verbinder'},
+      {t:'Beide wachsen — gemeinsam und jeder für sich', a:'Visionär'},
+    ]
+  },
+  {
+    t: 'Was bedeutet Familie für dich?',
+    o: [
+      {t:'Familie ist mein zentrales Lebensziel', a:'Anker'},
+      {t:'Familie ja — aber nicht als einziges Lebensziel', a:'Verbinder'},
+      {t:'Ich bin offen — das Leben soll sich entwickeln', a:'Entdecker'},
+      {t:'Familie als Team, das gemeinsam Großes aufbaut', a:'Visionär'},
+    ]
+  },
+  {
+    t: 'Wie triffst du als Paar wichtige Entscheidungen?',
+    o: [
+      {t:'Gemeinsam — erst wenn beide wirklich einverstanden sind', a:'Verbinder'},
+      {t:'Schnell und entschlossen — lieber handeln als abwarten', a:'Visionär'},
+      {t:'Ich analysiere alle Optionen sorgfältig vorher', a:'Anker'},
+      {t:'Mein Bauchgefühl führt mich — Analyse kommt danach', a:'Entdecker'},
+    ]
+  },
+  {
+    t: 'Wie kommunizierst du, wenn dich etwas an deinem Partner stört?',
+    o: [
+      {t:'Direkt und offen — ich sage klar, was ich denke', a:'Visionär'},
+      {t:'Einfühlsam — ich wähle Worte und Zeitpunkt bewusst', a:'Verbinder'},
+      {t:'Ich warte ab und spreche es ruhig und sachlich an', a:'Anker'},
+      {t:'Ich brauche Abstand und melde mich wenn ich bereit bin', a:'Entdecker'},
+    ]
+  },
+  {
+    t: 'Was bedeutet Freiheit in einer Beziehung für dich?',
+    o: [
+      {t:'Eigene Freunde, Hobbys und Zeit für sich haben', a:'Entdecker'},
+      {t:'Eigene Entscheidungen treffen ohne Rechenschaft', a:'Visionär'},
+      {t:'Verbundenheit ist mir wichtiger als Freiheit', a:'Verbinder'},
+      {t:'Eine Balance aus echter Nähe und persönlichem Raum', a:'Anker'},
+    ]
+  },
+  {
+    t: 'Wie wichtig ist dir deine Karriere im Vergleich zur Beziehung?',
+    o: [
+      {t:'Die Beziehung kommt klar zuerst', a:'Verbinder'},
+      {t:'Beides ist für mich gleichwertig wichtig', a:'Anker'},
+      {t:'Karriere ist sehr wichtig — mein Partner muss das akzeptieren', a:'Visionär'},
+      {t:'Ich strebe nach Unabhängigkeit und eigenem Erfolg', a:'Entdecker'},
+    ]
+  },
+  {
+    t: 'Was erwartest du von deinem Partner in einer Krisensituation?',
+    o: [
+      {t:'Präsenz — einfach da sein ohne zu urteilen', a:'Verbinder'},
+      {t:'Aktiv helfen und gemeinsam Lösungen finden', a:'Visionär'},
+      {t:'Mir Raum und Zeit zum Verarbeiten lassen', a:'Entdecker'},
+      {t:'Stabilität geben — ruhig bleiben wenn ich es nicht kann', a:'Anker'},
+    ]
+  },
+];
+
+const PROFILES = {
+  Anker: {
+    desc: 'Stabilität, Verlässlichkeit und ein starkes Fundament sind dein Kern.',
+    strengths: ['Verlässlichkeit','Pflichtgefühl','Stabilität','Loyalität'],
+    risks: ['Widerstand gegen Wandel','Überverantwortung'],
+    color: '#14B8A6'
+  },
+  Verbinder: {
+    desc: 'Tiefe Verbindungen, Harmonie und echte Nähe prägen deine Persönlichkeit.',
+    strengths: ['Empathie','Teamfähigkeit','Wärme','Kommunikation'],
+    risks: ['Eigene Bedürfnisse zurückstellen','Konfliktvermeidung'],
+    color: '#60A5FA'
+  },
+  Entdecker: {
+    desc: 'Freiheit, Neugier und Selbstbestimmung sind deine stärksten Antriebe.',
+    strengths: ['Anpassungsfähigkeit','Eigenständigkeit','Kreativität','Mut'],
+    risks: ['Verbindlichkeit fällt schwer','Unruhe bei Routine'],
+    color: '#A78BFA'
+  },
+  Visionär: {
+    desc: 'Wachstum, Wirkung und das Erreichen großer Ziele treiben dich an.',
+    strengths: ['Ehrgeiz','Weitsicht','Entschlossenheit','Inspiration'],
+    risks: ['Ungeduld','Tendenz zur Überarbeitung'],
+    color: '#F59E0B'
+  }
+};
+
+const COMPAT = {
+  'Anker+Anker':     { score:76, title:'Stabiles Fundament',        desc:'Ihr teilt dieselben Werte für Sicherheit und Verlässlichkeit. Starke Basis – achtet darauf, gemeinsam auch Neues zu wagen.'},
+  'Verbinder+Verbinder': { score:78, title:'Tiefe Verbindung',      desc:'Ihr lebt für Nähe und echte Verbindung. Harmonisch und warm – passt auf, dass individuelle Bedürfnisse nicht zu kurz kommen.'},
+  'Entdecker+Entdecker': { score:73, title:'Zwei freie Geister',    desc:'Aufregend und lebendig. Ihr respektiert gegenseitig eure Freiheit – baut auch gemeinsame Strukturen auf.'},
+  'Visionär+Visionär':   { score:75, title:'Starke Ambitionen',     desc:'Gemeinsam könnt ihr Großes erreichen. Achtet darauf, auch innezuhalten und die Beziehung selbst zu pflegen.'},
+  'Anker+Verbinder': { score:89, title:'Das starke Herz',           desc:'Eine der harmonischsten Kombinationen. Ihr ergänzt euch perfekt: Stabilität trifft Wärme. Klare Rollen, tiefes Vertrauen.'},
+  'Verbinder+Anker': { score:89, title:'Das starke Herz',           desc:'Eine der harmonischsten Kombinationen. Ihr ergänzt euch perfekt: Stabilität trifft Wärme. Klare Rollen, tiefes Vertrauen.'},
+  'Anker+Entdecker': { score:62, title:'Gegensätzliche Pole',       desc:'Sicherheit trifft Freiheitsdrang — hohes Spannungspotenzial. Aber: richtig navigiert, wachst ihr enorm aneinander.'},
+  'Entdecker+Anker': { score:62, title:'Gegensätzliche Pole',       desc:'Sicherheit trifft Freiheitsdrang — hohes Spannungspotenzial. Aber: richtig navigiert, wachst ihr enorm aneinander.'},
+  'Anker+Visionär':  { score:74, title:'Stabilität trifft Ambition',desc:'Ihr balanciert einander aus: Verlässlichkeit und Antrieb. Wenn beide die Rolle des anderen wertschätzen, ein sehr starkes Team.'},
+  'Visionär+Anker':  { score:74, title:'Stabilität trifft Ambition',desc:'Ihr balanciert einander aus: Verlässlichkeit und Antrieb. Wenn beide die Rolle des anderen wertschätzen, ein sehr starkes Team.'},
+  'Verbinder+Entdecker':{ score:70, title:'Nähe trifft Freiheit',   desc:'Ihr braucht klare Absprachen: wie viel Nähe, wie viel Raum? Wenn das gelingt, entsteht eine sehr lebendige Verbindung.'},
+  'Entdecker+Verbinder':{ score:70, title:'Nähe trifft Freiheit',   desc:'Ihr braucht klare Absprachen: wie viel Nähe, wie viel Raum? Wenn das gelingt, entsteht eine sehr lebendige Verbindung.'},
+  'Verbinder+Visionär':  { score:83, title:'Herz und Vision',       desc:'Empathie trifft Ehrgeiz — eine kraftvolle Kombination. Ihr inspirieret euch gegenseitig und wachst gemeinsam.'},
+  'Visionär+Verbinder':  { score:83, title:'Herz und Vision',       desc:'Empathie trifft Ehrgeiz — eine kraftvolle Kombination. Ihr inspirieret euch gegenseitig und wachst gemeinsam.'},
+  'Entdecker+Visionär':  { score:78, title:'Zwei freie Seelen',     desc:'Lebhaft, unabhängig, zukunftsorientiert. Baut gemeinsam ein Fundament auf — dann kann diese Verbindung sehr weit tragen.'},
+  'Visionär+Entdecker':  { score:78, title:'Zwei freie Seelen',     desc:'Lebhaft, unabhängig, zukunftsorientiert. Baut gemeinsam ein Fundament auf — dann kann diese Verbindung sehr weit tragen.'},
+};
+
+const INSIGHTS = {
+  'Anker+Verbinder': [
+    { type:'green', icon:'💚', h:'Wo ihr harmoniert', p:'Beide schätzen Verlässlichkeit, Nähe und eine stabile Beziehung. Konflikte löst ihr ruhig und lösungsorientiert.' },
+    { type:'green', icon:'🏡', h:'Alltag & Routinen', p:'Ihr beide liebt gemeinsame Rituale. Morgenroutinen, feste Abende, klare Absprachen — das schafft Sicherheit für beide.' },
+    { type:'amber', icon:'⚡', h:'Mögliches Spannungsfeld', p:'Anker könnte manchmal zu starr wirken, Verbinder zu emotional. Klare Kommunikation hilft hier sehr.' },
+    { type:'amber', icon:'🚀', h:'Wachstumspotenzial', p:'Verbinder kann Anker für mehr Spontanität öffnen. Anker gibt Verbinder Stabilität für größere Träume.' },
+  ],
+  'Anker+Entdecker': [
+    { type:'amber', icon:'🔥', h:'Hauptspannungsfeld', p:'Sicherheit vs. Freiheit ist euer größtes Thema. Anker braucht Verlässlichkeit, Entdecker braucht Raum — das kollidiert regelmäßig.' },
+    { type:'green', icon:'⚖️', h:'Die Stärke dieser Kombination', p:'Ihr habt das Potenzial, euch perfekt zu ergänzen. Anker gibt Struktur, Entdecker bringt Leben. Wenn ihr es navigiert.' },
+    { type:'amber', icon:'💬', h:'Kommunikation ist entscheidend', p:'Sprecht explizit über Erwartungen an Freiheit, Zeit und gemeinsame Planung. Keine Annahmen treffen.' },
+    { type:'green', icon:'🌱', h:'Wachstumspotenzial', p:'Diese Kombination wächst am stärksten wenn beide die Unterschiede feiern statt bekämpfen.' },
+  ],
+  'Verbinder+Visionär': [
+    { type:'green', icon:'✨', h:'Kraftvolle Kombination', p:'Empathie und Ehrgeiz — ihr inspiriert euch gegenseitig. Verbinder sorgt für die Verbindung, Visionär für den Antrieb.' },
+    { type:'green', icon:'🎯', h:'Ziele und Träume', p:'Visionär hat die Ideen, Verbinder die Kraft, Menschen dafür zu begeistern. Zusammen setzt ihr Dinge um.' },
+    { type:'amber', icon:'⏰', h:'Tempo-Unterschied', p:'Visionär will schnell vorankommen, Verbinder braucht Zeit für die Beziehung selbst. Schafft bewusst Raum füreinander.' },
+    { type:'green', icon:'💞', h:'Emotionale Basis', p:'Verbinder stärkt das emotionale Fundament, das Visionäre oft vergessen zu pflegen. Ihr seid ein natürliches Team.' },
+  ],
+  'Entdecker+Visionär': [
+    { type:'green', icon:'🌍', h:'Gemeinsame Energie', p:'Beide liebt Freiheit, Wachstum und neue Erfahrungen. Ihr versteht eure Bedürfnisse intuitiv.' },
+    { type:'amber', icon:'🏗️', h:'Was fehlt: Fundament', p:'Beide tendiert dazu, Strukturen und Routinen zu meiden. Investiert bewusst in Stabilität — das gibt eurer Beziehung Tiefe.' },
+    { type:'green', icon:'🚀', h:'Gemeinsames Potenzial', p:'Unternehmerisch, abenteuerlustig, zukunftsorientiert — ihr könnt gemeinsam Außergewöhnliches schaffen.' },
+    { type:'amber', icon:'💬', h:'Verbindlichkeit', p:'Beide fällt Verbindlichkeit manchmal schwer. Klare Absprachen und kleine gemeinsame Rituale stärken euren Zusammenhalt.' },
+  ],
+  'Anker+Visionär': [
+    { type:'green', icon:'🏛️', h:'Stärken kombinieren', p:'Anker liefert das Fundament, Visionär die Richtung. In dieser Kombination entstehen beständige und ambitionierte Beziehungen.' },
+    { type:'amber', icon:'⚡', h:'Tempo & Sicherheit', p:'Visionär will schnell, Anker will sicher. Das führt zu Reibung bei großen Entscheidungen — aber auch zu besseren Ergebnissen.' },
+    { type:'green', icon:'💰', h:'Finanzen & Zukunft', p:'Anker sichert ab, Visionär investiert. Wenn ihr das bewusst aufteilt, ist es eine sehr starke Kombination.' },
+    { type:'amber', icon:'🔄', h:'Flexibilität üben', p:'Anker sollte Wandel als Chance sehen, Visionär die Bedeutung von Sicherheit respektieren.' },
+  ],
+  'Verbinder+Entdecker': [
+    { type:'amber', icon:'🧲', h:'Nähe vs. Raum', p:'Verbinder sucht Nähe, Entdecker braucht Raum. Dieses Thema wird immer wieder auftauchen — macht es besprechbar.' },
+    { type:'green', icon:'💬', h:'Kommunikation', p:'Verbinder bringt die emotionale Tiefe, Entdecker die Ehrlichkeit. Wenn ihr das kombiniert, kommuniziert ihr sehr gut.' },
+    { type:'green', icon:'🌈', h:'Lebendig und leicht', p:'Entdecker bringt Spontanität, Verbinder die Wärme. Euer gemeinsames Leben kann sehr lebendig und bunt sein.' },
+    { type:'amber', icon:'📋', h:'Gemeinsame Planung', p:'Sprecht explizit über Erwartungen: gemeinsame Zeit, Freiheit, Zukunftspläne. Das schafft Klarheit für beide.' },
+  ],
+};
+function getInsights(tA, tB) {
+  const k1 = `${tA}+${tB}`, k2 = `${tB}+${tA}`;
+  return INSIGHTS[k1] || INSIGHTS[k2] || [
+    { type:'green', icon:'✨', h:'Eure Kombination', p:'Ihr bringt unterschiedliche Stärken mit — das ist eine Chance. Lernt, die Unterschiede zu feiern statt zu bekämpfen.' },
+    { type:'green', icon:'💬', h:'Kommunikation', p:'Offene, ehrliche Kommunikation ist bei jeder Konstellation der Schlüssel zu einer starken Beziehung.' },
+    { type:'amber', icon:'🌱', h:'Wachstumsbereich', p:'Jede Beziehung hat Spannungsfelder. Erkennt sie früh und sprecht darüber — das stärkt euch langfristig.' },
+    { type:'amber', icon:'🎯', h:'Gemeinsame Ziele', p:'Definiert gemeinsame Werte und Ziele. Das gibt eurer Beziehung Richtung und Zusammenhalt.' },
+  ];
+}
+
+/* ─────────────────────────────────────────
+   STATE
+───────────────────────────────────────── */
+let phase = 'landingA'; // landingA | quizA | landingB | quizB | loading | results
+let curQ = 0;
+let answersA = new Array(Q.length).fill(null);
+let answersB = new Array(Q.length).fill(null);
+let nameA = 'Partner A', nameB = 'Partner B';
+
+function getAnswers() { return phase === 'quizB' ? answersB : answersA; }
+
+/* ─────────────────────────────────────────
+   OPEN / CLOSE
+───────────────────────────────────────── */
+function openQuiz() {
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  showScreen('introA');
+}
+function closeQuiz() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─────────────────────────────────────────
+   SCREENS
+───────────────────────────────────────── */
+function showScreen(s) {
+  ['introA','introB','oBody','loading','results'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('show');
+  });
+  const target = document.getElementById(s);
+  if (target) target.classList.add('show');
+
+  const ftr = document.getElementById('oFtr');
+  ftr.classList.toggle('hide', ['introA','introB','loading','results'].includes(s));
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = Q.length * 2;
+  let done = 0;
+  if (phase === 'quizA') done = curQ;
+  else if (phase === 'quizB') done = Q.length + curQ;
+  else if (['loading','results'].includes(phase)) done = total;
+  document.getElementById('oProg').style.width = `${(done / total) * 100}%`;
+
+  const info = document.getElementById('oInfo');
+  if (phase === 'quizA') info.textContent = `${nameA} · Frage ${curQ + 1} von ${Q.length}`;
+  else if (phase === 'quizB') info.textContent = `${nameB} · Frage ${curQ + 1} von ${Q.length}`;
+  else if (phase === 'loading') info.textContent = 'KI analysiert…';
+  else if (phase === 'results') info.textContent = 'Euer Bericht ist fertig';
+  else info.textContent = '';
+}
+
+/* ─────────────────────────────────────────
+   INTRO FLOWS
+───────────────────────────────────────── */
+function startA() {
+  const v = document.getElementById('nameA').value.trim();
+  nameA = v || 'Partner A';
+  phase = 'quizA';
+  curQ = 0;
+  answersA = new Array(Q.length).fill(null);
+  showScreen('oBody');
+  renderQ();
+}
+function startB() {
+  const v = document.getElementById('nameB').value.trim();
+  nameB = v || 'Partner B';
+  phase = 'quizB';
+  curQ = 0;
+  answersB = new Array(Q.length).fill(null);
+  showScreen('oBody');
+  renderQ();
+}
+
+/* ─────────────────────────────────────────
+   QUESTION RENDER
+───────────────────────────────────────── */
+function renderQ() {
+  const q = Q[curQ];
+  const answers = getAnswers();
+  const isB = phase === 'quizB';
+  const name = isB ? nameB : nameA;
+
+  document.getElementById('qLbl').textContent = `${name} · Frage ${curQ + 1} von ${Q.length}`;
+  document.getElementById('qTxt').textContent = q.t;
+
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  q.o.forEach((o, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[curQ] === i ? ' sel' : '');
+    div.innerHTML = `<div class="o-radio"></div><div class="opt-txt">${o.t}</div>`;
+    div.addEventListener('click', () => select(i));
+    opts.appendChild(div);
+  });
+
+  const wrap = document.getElementById('qWrap');
+  wrap.classList.remove('fade-q');
+  void wrap.offsetWidth;
+  wrap.classList.add('fade-q');
+
+  const back = document.getElementById('btnBack');
+  back.style.visibility = curQ > 0 ? 'visible' : 'hidden';
+
+  updateNextBtn();
+  updateProgress();
+}
+
+function select(i) {
+  const answers = getAnswers();
+  answers[curQ] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('sel', idx === i));
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const answers = getAnswers();
+  const btn = document.getElementById('btnNext');
+  const hasAnswer = answers[curQ] !== null;
+  btn.classList.toggle('on', hasAnswer);
+  const isLast = curQ === Q.length - 1;
+  if (isLast) {
+    btn.innerHTML = phase === 'quizA'
+      ? 'Weiter zu Partner B <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : 'Auswertung starten <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  } else {
+    btn.innerHTML = 'Weiter <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+}
+
+function next() {
+  const answers = getAnswers();
+  if (answers[curQ] === null) return;
+  if (curQ < Q.length - 1) {
+    curQ++;
+    renderQ();
+  } else {
+    if (phase === 'quizA') {
+      phase = 'landingB';
+      document.getElementById('introBTitle').textContent = `Jetzt bist du dran, ${nameB.split(' ')[0] || 'Partner B'}.`;
+      document.getElementById('introBSub').textContent = `${nameA} hat seinen Teil abgeschlossen. Beantworte jetzt dieselben Fragen – ehrlich und unabhängig.`;
+      showScreen('introB');
+    } else {
+      startLoading();
+    }
+  }
+}
+
+function prev() {
+  if (curQ > 0) { curQ--; renderQ(); }
+}
+
+/* ─────────────────────────────────────────
+   LOADING
+───────────────────────────────────────── */
+function startLoading() {
+  phase = 'loading';
+  showScreen('loading');
+  updateProgress();
+  setTimeout(() => document.getElementById('ls1').classList.add('on'), 600);
+  setTimeout(() => document.getElementById('ls2').classList.add('on'), 1400);
+  setTimeout(() => document.getElementById('ls3').classList.add('on'), 2200);
+  setTimeout(() => renderResults(), 3000);
+}
+
+/* ─────────────────────────────────────────
+   SCORING
+───────────────────────────────────────── */
+function calcProfile(answers) {
+  const counts = { Anker: 0, Verbinder: 0, Entdecker: 0, Visionär: 0 };
+  answers.forEach((ai, qi) => {
+    if (ai === null) return;
+    const arch = Q[qi].o[ai].a;
+    counts[arch]++;
+  });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const top = sorted[0][0];
+  const topCount = sorted[0][1];
+  const pct = Math.round(60 + (topCount / Q.length) * 32);
+  return { top, pct, counts };
+}
+
+/* ─────────────────────────────────────────
+   RESULTS RENDER
+───────────────────────────────────────── */
+function renderResults() {
+  phase = 'results';
+  const pA = calcProfile(answersA);
+  const pB = calcProfile(answersB);
+  const ck = `${pA.top}+${pB.top}`;
+  const compat = COMPAT[ck] || COMPAT[`${pB.top}+${pA.top}`] || { score: 74, title: 'Einzigartige Kombination', desc: 'Eure Profile zeigen interessante Gemeinsamkeiten und Unterschiede. Die KI sieht hohes Wachstumspotenzial.' };
+  const insights = getInsights(pA.top, pB.top);
+  const profA = PROFILES[pA.top];
+  const profB = PROFILES[pB.top];
+
+  const dimBars = [
+    { label: 'Kommunikation', pct: Math.round(60 + Math.random() * 30) },
+    { label: 'Werte & Lebensziele', pct: Math.round(60 + Math.random() * 30) },
+    { label: 'Konfliktverhalten', pct: Math.round(50 + Math.random() * 40) },
+    { label: 'Zukunftsplanung', pct: Math.round(55 + Math.random() * 35) },
+    { label: 'Alltag & Routinen', pct: Math.round(58 + Math.random() * 32) },
+  ];
+
+  const html = `
+    <div class="r-hero">
+      <div class="r-badge">✓ Analyse abgeschlossen</div>
+      <h2 class="r-title">Euer Beziehungsführerschein</h2>
+      <p class="r-names"><strong>${nameA}</strong><span class="amp">&</span><strong style="color:var(--rose)">${nameB}</strong></p>
+    </div>
+
+    <div class="r-body">
+
+      <div class="compat-card">
+        <div class="compat-lbl">Kompatibilität</div>
+        <div class="compat-score">${compat.score}<sup>%</sup></div>
+        <div class="compat-desc">${compat.title}</div>
+        <p class="compat-text">${compat.desc}</p>
+        <div class="compat-bars" id="cbars">
+          ${dimBars.map(b => `
+            <div class="cbar">
+              <div class="cbar-lbl">${b.label}</div>
+              <div class="cbar-track"><div class="cbar-fill" style="width:0%" data-w="${b.pct}%"></div></div>
+              <div class="cbar-pct">${b.pct}%</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="profiles-row">
+        <div class="pm">
+          <div class="pm-badge badge-a">${nameA}</div>
+          <div class="pm-name">${pA.top}</div>
+          <div class="pm-type">${pA.pct}% Übereinstimmung · ${profA.desc.split('.')[0]}.</div>
+          <div class="pm-tags">${profA.strengths.map(s => `<span class="pm-tag">${s}</span>`).join('')}</div>
+        </div>
+        <div class="pm">
+          <div class="pm-badge badge-b">${nameB}</div>
+          <div class="pm-name">${pB.top}</div>
+          <div class="pm-type">${pB.pct}% Übereinstimmung · ${profB.desc.split('.')[0]}.</div>
+          <div class="pm-tags">${profB.strengths.map(s => `<span class="pm-tag">${s}</span>`).join('')}</div>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        ${insights.map(ins => `
+          <div class="ic ${ins.type}">
+            <div class="ic-icon">${ins.icon}</div>
+            <div class="ic-h">${ins.h}</div>
+            <p class="ic-p">${ins.p}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="insight-full">
+        <div class="if-h"><div class="if-icon">💪</div>Eure gemeinsamen Stärken</div>
+        <div class="tags-row">
+          ${[...new Set([...profA.strengths, ...profB.strengths])].slice(0, 6).map((s, i) => `<span class="tag ${['tag-g','tag-b','tag-p','tag-o'][i%4]}">${s}</span>`).join('')}
+          <span class="tag tag-g">Gegenseitige Ergänzung</span>
+          <span class="tag tag-b">Wachstumspotenzial</span>
+        </div>
+      </div>
+
+      <div class="insight-full">
+        <div class="if-h"><div class="if-icon">⚡</div>Typische Spannungsfelder</div>
+        <div class="tags-row">
+          ${[...profA.risks, ...profB.risks].map((r, i) => `<span class="tag ${['tag-o','tag-o'][i%2]}">${r}</span>`).join('')}
+          <span class="tag tag-o">Unterschiedliche Bedürfnisse</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="coach-section">
+      <div class="coach-inner">
+        <div class="r-badge" style="margin-bottom:16px">KI-Coach · Nächste Schritte</div>
+        <h3 class="c-title">Euer gemeinsamer KI-Begleiter</h3>
+        <p class="c-sub">Euer Profil ist der Ausgangspunkt. Wählt ein Thema, das euch gerade beschäftigt.</p>
+        <div class="c-grid">
+          <div class="cc"><div class="cc-icon">💬</div><div class="cc-h">Kommunikationstraining</div><div class="cc-p">Lernt, wie ihr miteinander sprecht</div></div>
+          <div class="cc pro"><div class="cc-icon">⚡</div><div class="cc-h">Konflikt-Navigator</div><div class="cc-p">Typische Streitmuster auflösen</div></div>
+          <div class="cc pro"><div class="cc-icon">💰</div><div class="cc-h">Geld & Finanzen</div><div class="cc-p">Finanzstile angleichen</div></div>
+          <div class="cc pro"><div class="cc-icon">🏠</div><div class="cc-h">Familien-Kompass</div><div class="cc-p">Kinder, Alltag, Rollen klären</div></div>
+          <div class="cc pro"><div class="cc-icon">❤️</div><div class="cc-h">Liebessprachen</div><div class="cc-p">Wie ihr Liebe gebt & empfangt</div></div>
+          <div class="cc pro"><div class="cc-icon">🚀</div><div class="cc-h">Gemeinsame Ziele</div><div class="cc-p">Eure Lebensvision entwickeln</div></div>
+        </div>
+        <button class="restart-btn" onclick="restart()">↩ Neue Analyse starten</button>
+      </div>
+    </div>
+  `;
+
+  const el = document.getElementById('results');
+  el.innerHTML = html;
+  showScreen('results');
+  updateProgress();
+
+  setTimeout(() => {
+    document.querySelectorAll('.cbar-fill').forEach(f => {
+      f.style.width = f.dataset.w;
+    });
+  }, 300);
+
+  document.getElementById('overlay').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  phase = 'landingA';
+  curQ = 0;
+  answersA = new Array(Q.length).fill(null);
+  answersB = new Array(Q.length).fill(null);
+  nameA = 'Partner A'; nameB = 'Partner B';
+  document.getElementById('nameA').value = '';
+  document.getElementById('nameB').value = '';
+  document.getElementById('oProg').style.width = '0%';
+  showScreen('introA');
+}
+</script>
+
+
+</body></html>
