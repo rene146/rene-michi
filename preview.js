@@ -2,6 +2,7 @@
   const PW = 'ReMi2026bf';
   const KEY = 'rm_auth';
   if (sessionStorage.getItem(KEY) === '1') return;
+  function init() {
   const m = document.createElement('div');
   m.style.cssText = 'position:fixed;inset:0;background:#0F172A;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:Inter,sans-serif';
   m.innerHTML = `<div style="background:#1E293B;border:1px solid rgba(255,255,255,.08);padding:40px;width:320px;text-align:center">
@@ -19,4 +20,7 @@
     if (v === PW) { sessionStorage.setItem(KEY, '1'); m.remove(); }
     else { document.getElementById('rm_err').style.display = 'block'; document.getElementById('rm_pw').value = ''; }
   };
+  }
+  if (document.body) { init(); }
+  else { document.addEventListener('DOMContentLoaded', init); }
 })();
